@@ -51,7 +51,7 @@ button, input { font: inherit; color: inherit; }
 .titre-theme { display: flex; justify-content: center; align-items: center; gap: 5%; margin-bottom: 14px; }
 .titre-theme img { height: auto; flex: 706 1 0; min-width: 0; }
 .titre-theme img + img { flex-grow: 688; }
-form { display: grid; gap: 12px; }
+#formulaire { display: grid; gap: 12px; }
 h1 { font: 400 25px/1.15 Gloock, Georgia, serif; text-align: center; margin-bottom: 4px; }
 .champ { position: relative; }
 .champ label { position: absolute; left: 18px; top: 16px; color: #b9c7d8; pointer-events: none; transform-origin: 0 50%; transition: transform .22s var(--pose); }
@@ -98,7 +98,7 @@ h1 { font: 400 25px/1.15 Gloock, Georgia, serif; text-align: center; margin-bott
   .titre-theme { display: none; }
   .logo { left: 32px; top: 24px; height: clamp(44px, 5vw, 72px); }
   .invitation { max-width: 1000px; padding: 0 32px 28px; }
-  form { grid-template-columns: auto minmax(200px, 1fr) auto; align-items: start; gap: 16px; }
+  #formulaire { grid-template-columns: auto minmax(200px, 1fr) auto; align-items: start; gap: 16px; }
   h1 { font-size: clamp(22px, 2.2vw, 30px); line-height: 58px; margin: 0 12px 0 0; }
   .bouton-lumiere { min-height: 58px; }
 }
@@ -185,16 +185,16 @@ h1 { font: 400 25px/1.15 Gloock, Georgia, serif; text-align: center; margin-bott
 @media (max-height: 740px) and (max-aspect-ratio: 3/2) { .scene { --h: max(49vh, 56.25vw); } .logo { height: 30px; } }
 @media (min-aspect-ratio: 3/2) {
   .invitation { max-width: 1240px; }
-  form { grid-template-columns: auto minmax(150px, 1fr) minmax(290px, 1.5fr) auto; }
-  form .bouton { grid-row: 1; grid-column: 4; }
+  #formulaire { grid-template-columns: auto minmax(150px, 1fr) minmax(290px, 1.5fr) auto; }
+  #formulaire .bouton { grid-row: 1; grid-column: 4; }
   h1, .champ { grid-row: 1; }
   .accord { grid-row: 2; grid-column: 2 / -1; }
 }
 @media (min-aspect-ratio: 3/2) and (max-width: 1150px) {
-  form { grid-template-columns: minmax(120px, 1fr) minmax(290px, 1.5fr) auto; }
+  #formulaire { grid-template-columns: minmax(120px, 1fr) minmax(290px, 1.5fr) auto; }
   h1 { grid-column: 1 / -1; line-height: 1.1; margin: 0; }
-  .champ, form .bouton { grid-row: 2; }
-  form .bouton { grid-column: 3; }
+  .champ, #formulaire .bouton { grid-row: 2; }
+  #formulaire .bouton { grid-column: 3; }
   .accord { grid-row: 3; grid-column: 1 / -1; }
 }
 
@@ -209,3 +209,21 @@ h1 { font: 400 25px/1.15 Gloock, Georgia, serif; text-align: center; margin-bott
   .accord { scroll-margin-bottom: 24px; }
 }
 @media (min-aspect-ratio: 3/2) and (max-width: 1150px) { .accueil { --bas-image: calc(100svh - 128px); } }
+
+/* ---------- Confidentialité ---------- */
+.mention { display: block; margin: 6px auto 0; min-height: 40px; padding: 0 12px; background: none; border: 0; color: #b9c7d8; font-size: 15px; text-decoration: underline; text-decoration-color: rgb(185 199 216 / .45); text-underline-offset: 4px; cursor: pointer; transition: color .2s; }
+.mention:hover { color: #fff; }
+.mention:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.accueil .lien { margin-top: 0; }
+.fenetre { width: min(560px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); padding: 32px; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 10px; background: var(--brume); color: var(--encre); box-shadow: 0 30px 80px rgb(4 12 24 / .5); }
+.fenetre::backdrop { background: rgb(8 20 36 / .72); }
+.fenetre[open] { animation: poser .35s var(--pose); }
+.fenetre h2 { font: 400 30px/1.15 Gloock, Georgia, serif; outline: 0; }
+.fenetre h3 { margin: 20px 0 4px; font-size: 17px; font-weight: 700; }
+.fenetre p { color: #42516a; }
+.fenetre form { margin-top: 26px; }
+@media (max-width: 480px) { .fenetre { padding: 24px 22px; } .fenetre .bouton { width: 100%; } }
+@media (min-aspect-ratio: 3/2) {
+  .invitation { padding-bottom: 0; }
+  .mention { margin-top: 0; min-height: 28px; font-size: 14px; }
+}

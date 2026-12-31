@@ -54,6 +54,7 @@
       </div>
       <button class="bouton bouton-lumiere" type="submit">Recevoir mon verset</button>
     </form>
+    <button class="mention" id="ouvrir-mention" type="button" aria-haspopup="dialog">Confidentialité</button>
     <button class="lien" id="revoir" type="button" hidden></button>
   </div>
 
@@ -81,6 +82,19 @@
     <figcaption>Appuyez longuement sur la carte pour l’enregistrer.</figcaption>
   </figure>
 </main>
+
+<dialog id="mention" class="fenetre" aria-labelledby="mention-titre">
+  <h2 id="mention-titre" tabindex="-1">Vos informations</h2>
+  <h3>Sans numéro</h3>
+  <p>Votre prénom et votre verset restent sur cet appareil. L’église ne les reçoit pas.</p>
+  <h3>Si vous donnez votre numéro</h3>
+  <p>River of Life Church reçoit votre prénom, votre numéro WhatsApp, votre verset et la date. Ces informations servent uniquement à vous contacter sur WhatsApp pour vous accompagner. Elles ne sont ni vendues, ni publiées.</p>
+  <h3>Où et combien de temps</h3>
+  <p>Elles sont enregistrées dans un tableau Google réservé aux responsables du suivi, pendant la durée de ce suivi.</p>
+  <h3>Vos droits</h3>
+  <p>Donner votre numéro est facultatif. Vous pouvez à tout moment demander à voir, corriger ou supprimer vos informations, ou ne plus être contacté : répondez à notre message WhatsApp ou adressez-vous à un responsable de l’église.</p>
+  <form method="dialog"><button class="bouton bouton-encre">Fermer</button></form>
+</dialog>
 
 <noscript><p class="sans-js">Activez JavaScript pour recevoir votre verset.</p></noscript>
 <script src="versets.js"></script>

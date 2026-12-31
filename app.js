@@ -334,6 +334,10 @@
   $('proche').addEventListener('click', () => history.back());
   addEventListener('popstate', () => { if (!occupe) accueillir(); });
 
+  const mention = $('mention');
+  $('ouvrir-mention').addEventListener('click', () => { mention.showModal(); mention.scrollTop = 0; $('mention-titre').focus(); });
+  mention.addEventListener('click', (e) => { if (e.target === mention) mention.close(); });
+
   $('partager').addEventListener('click', async () => {
     try {
       await navigator.share({ files: [fichier] });
