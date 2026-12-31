@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre verset pour 2027 | River of Life Church</title>
+<meta name="description" content="Nouvelle Alliance : recevez votre verset pour l’année 2027 et partagez-le.">
+<meta name="theme-color" content="#081424">
+<meta property="og:title" content="Votre verset pour 2027">
+<meta property="og:description" content="Nouvelle Alliance, River of Life Church. Recevez votre verset pour l’année.">
+<link rel="icon" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preload" href="assets/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-etape="accueil">
+
+<main id="accueil" class="accueil">
+  <div class="decor" aria-hidden="true">
+    <div class="scene" id="scene">
+      <img class="scene-image" src="assets/alliance-scene.jpg" alt="" width="2688" height="1512" fetchpriority="high">
+      <div class="scene-souffle"></div>
+      <img class="mot mot-nouvelle" src="assets/nouvelle.png" alt="">
+      <img class="mot mot-alliance" src="assets/alliance.png" alt="">
+    </div>
+    <canvas id="poussiere"></canvas>
+  </div>
+
+  <img class="logo" src="assets/logo.png" alt="River of Life Church" width="760" height="338">
+
+  <div class="invitation" id="invitation">
+    <div class="titre-theme" role="img" aria-label="Nouvelle Alliance">
+      <img src="assets/nouvelle.png" alt=""><img src="assets/alliance.png" alt="">
+    </div>
+    <form id="formulaire" novalidate>
+      <h1>Votre verset pour 2027</h1>
+      <div class="champ">
+        <label for="prenom">Votre prénom</label>
+        <input id="prenom" name="prenom" type="text" maxlength="24" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="go" aria-describedby="erreur">
+        <p id="erreur" class="erreur" role="alert"></p>
+      </div>
+      <div class="champ champ-numero">
+        <div class="numero">
+          <span class="indicatif"><span id="indicatif-vu" aria-hidden="true"></span><select id="indicatif" aria-label="Indicatif du pays" autocomplete="tel-country-code"></select></span>
+          <label for="numero" id="numero-label">Numéro WhatsApp (facultatif)</label>
+          <input id="numero" name="numero" type="tel" inputmode="tel" maxlength="22" autocomplete="tel-national" aria-describedby="erreur-numero">
+        </div>
+        <p id="erreur-numero" class="erreur" role="alert"></p>
+      </div>
+      <div class="accord" id="accord-bloc" hidden>
+        <input type="checkbox" id="accord" aria-describedby="erreur-accord">
+        <label for="accord">J’accepte que River of Life Church garde mon prénom, mon numéro et mon verset pour me contacter sur WhatsApp.</label>
+        <p id="erreur-accord" class="erreur" role="alert"></p>
+      </div>
+      <button class="bouton bouton-lumiere" type="submit">Recevoir mon verset</button>
+    </form>
+    <button class="lien" id="revoir" type="button" hidden></button>
+  </div>
+
+  <p class="attente" id="attente" aria-live="polite"></p>
+</main>
+
+<div class="lumiere" id="lumiere" aria-hidden="true"></div>
+
+<main id="parole" class="parole" hidden>
+  <div class="parole-texte">
+    <h2 id="salut" tabindex="-1"></h2>
+    <p class="contexte" id="contexte"></p>
+    <blockquote id="verset"></blockquote>
+    <p class="reference" id="reference"></p>
+    <p class="theme" id="theme"></p>
+    <div class="actions">
+      <button class="bouton bouton-encre" id="partager" type="button" hidden>Partager ma carte</button>
+      <button class="bouton bouton-contour" id="telecharger" type="button">Télécharger ma carte</button>
+    </div>
+    <p class="statut" id="statut" role="status"></p>
+    <button class="lien lien-encre" id="proche" type="button">Tirer un verset pour un proche</button>
+  </div>
+  <figure class="carte">
+    <img id="carte" alt="" width="1080" height="1920">
+    <figcaption>Appuyez longuement sur la carte pour l’enregistrer.</figcaption>
+  </figure>
+</main>
+
+<noscript><p class="sans-js">Activez JavaScript pour recevoir votre verset.</p></noscript>
+<script src="versets.js"></script>
+<script src="visuels-carte.js"></script>
+<script src="config.js"></script>
+<script src="numeros.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
